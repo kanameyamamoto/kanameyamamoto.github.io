@@ -93,6 +93,20 @@ h2{margin:0 0 clamp(20px,3vw,36px);font-family:Anybody,sans-serif;font-weight:70
 .row.soon:hover .t{transform:none}
 .more{display:block;margin:clamp(16px,2vw,24px) auto 0;padding:6px 0;border:0;background-color:transparent;font-size:17px;cursor:pointer}
 
+/* ideas inside a detail */
+.d-list{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:28px}
+.d-list[hidden]{display:none}
+.idea{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:center;text-decoration:none}
+.i-img{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:scale .4s var(--ease)}
+.i-img img{width:100%;height:100%;object-fit:cover;display:block}
+.idea:hover .i-img{scale:1.03}
+.i-tx{display:flex;flex-direction:column;gap:6px}
+.i-t{font-weight:700;font-size:clamp(20px,2.2vw,24px);line-height:1.4}
+.i-p{font-size:16px}
+.i-go{font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease);justify-self:start;width:fit-content}
+.idea:hover .i-go{background-size:100% 1px}
+@media (max-width:720px){.idea{grid-template-columns:minmax(0,1fr);gap:14px}}
+
 /* floating preview */
 .peek{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10;border-radius:14px;background:var(--tile);overflow:hidden;box-shadow:0 0 0 1px var(--line);pointer-events:none;z-index:20;opacity:0;scale:.85;transition:opacity .25s var(--ease),scale .35s var(--ease);will-change:transform}
 .peek.on{opacity:1;scale:1}
@@ -181,7 +195,7 @@ body.grab,body.grab *{cursor:grabbing!important}
       <ul class="works" id="more">
         <li><div class="row soon"><span class="th"></span><span class="tx"><span class="t">アメノトリフネ</span><span class="k">Coming soon</span></span></div></li>
         <li><div class="row soon"><span class="th"></span><span class="tx"><span class="t">小村井オムライス</span><span class="k">Coming soon</span></span></div></li>
-        <li><div class="row soon"><span class="th"></span><span class="tx"><span class="t">Business Ideas</span><span class="k">Coming soon</span></span></div></li>
+        <li><button class="row" data-id="ideas"><span class="th"><img class="art" src="img/business-ideas.webp" alt="" decoding="async"></span><span class="tx"><span class="t">Pitch Library</span><span class="k">事業案</span></span></button></li>
       </ul>
     </div></div>
     <button class="more link" id="moreBtn" aria-expanded="false" aria-controls="fold">More</button>
@@ -225,6 +239,7 @@ body.grab,body.grab *{cursor:grabbing!important}
       <h3 class="d-t" id="d-t"></h3>
       <p class="d-p" id="d-p"></p>
       <a class="d-go" id="d-go" target="_blank" rel="noopener" hidden>サイトを開く</a>
+      <ul class="d-list" id="d-list" hidden></ul>
     </div>
   </div>
 </div>
@@ -234,17 +249,22 @@ body.grab,body.grab *{cursor:grabbing!important}
 const S='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const A='var(--accent)';
 const svg=b=>`<svg class="art" viewBox="0 0 400 250" ${S}>${b}</svg>`;
-const IMG={gsh:'img/game-sector-db.webp',seiji:'img/seiji-no-mado.webp',tectori:'img/tectori.webp',pear:'img/pear-browser.webp'};
+const IMG={gsh:'img/game-sector-db.webp',seiji:'img/seiji-no-mado.webp',tectori:'img/tectori.webp',pear:'img/pear-browser.webp',ideas:'img/business-ideas.webp'};
 const ART=Object.fromEntries(Object.entries(IMG).map(([k,v])=>[k,`<img class="art" src="${v}" alt="" decoding="async">`]));
 for(const v of Object.values(IMG)){const i=new Image();i.src=v;}
 const WORKS=[
   {id:'gsh',t:'Game Sector DB',k:'Webサイト',url:'https://gamesectordb.com/',p:'世界12か国・地域のアプリ売上ランキングから推定売上を出し、ゲーム会社の決算や株価とつなげて見られる、個人投資家向けのサイト。'},
   {id:'seiji',t:'せいじのまど',k:'Webサイト',url:'https://seijinomado.com/',p:'政治の情報を、特定の政党やメディアに偏らずに届けるサイト。国会で決まったことや政党、国会議員、知事などを、事実と意見を分けて載せています。データは登録なしで使える公開APIでも配っています。'},
   {id:'tectori',t:'株式会社TectorI HP',k:'Webサイト',url:'https://www.tectori.biz/',p:'墨田区のeスポーツの会社、株式会社TectorIの公式サイト。'},
+  {id:'ideas',t:'Pitch Library',k:'事業案',p:'これまでに作った事業案のピッチ資料。',items:[
+    {t:'Lecto',img:'img/idea-lecto.webp',pdf:'pdf/lecto.pdf',p:'授業の最初に録音ボタンを押すだけで、字幕のような文字起こしと、授業ごとのノートができる大学生向けのアプリ。'},
+    {t:'Knotto',img:'img/idea-knotto.webp',pdf:'pdf/knotto.pdf',p:'学生団体の募集・運営・代替わりの引き継ぎを、ひとつにまとめるサービス。学生と団体は無料で、収益は企業から得る。'},
+    {t:'IPエンゲージメント基盤',img:'img/idea-ip-engagement.webp',pdf:'pdf/ip-engagement.pdf',p:'ゲーム会社が、自社の公式コミュニティをコードを書かずに持てる基盤。遊んでいない時間も、ファンがIPに触れられる場所をつくる。'}
+  ]},
   {id:'pear',t:'Pear Browser',k:'スマホアプリ',url:'https://play.google.com/store/apps/details?id=pear.browser',go:'Google Playで見る',p:'よく開くWebページをタブとして保存して、すぐに開けるようにするスマホ向けのブラウザアプリ。ゲームの攻略サイトのように、同じページを何度も開く人のためのものです。Flutterで開発中。'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const list=document.getElementById('list');
+const list=document.getElementById('list'),worksEl=document.getElementById('works');
 const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:721px)');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -275,17 +295,17 @@ let mode='follow',ax=0,ay=0,avx=0,avy=0,arot=0,spin=0,gx=0,gy=0,downX=0,downY=0,
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
   if(pressed&&mode!=='held'&&Math.hypot(mx-downX,my-downY)>6){mode='held';dragged=true;gx=peek.offsetWidth*.35;gy=peek.offsetHeight/2;document.body.classList.add('grab');peek.classList.add('on');}
 },{passive:true});
-list.addEventListener('pointerover',e=>{if(!fine.matches||mode==='vanish')return;const r=e.target.closest('.row');if(!r||r===cur)return;
+worksEl.addEventListener('pointerover',e=>{if(!fine.matches||mode==='vanish')return;const r=e.target.closest('button.row');if(!r){cur=null;return;}if(r===cur)return;
   if(!cur&&mode==='follow'){cx=mx;cy=my;}cur=r;if(mode==='follow')peek.innerHTML=ART[r.dataset.id];peek.classList.add('on');});
-list.addEventListener('pointerleave',()=>{cur=null;});
+worksEl.addEventListener('pointerleave',()=>{cur=null;});
 addEventListener('pointerdown',()=>{dragged=false;},true);
 fine.addEventListener('change',()=>{mode='follow';pressed=false;cur=null;peek.classList.remove('on','lift');});
-list.addEventListener('pointerdown',e=>{if(!fine.matches||e.button!==0||!e.target.closest('.row'))return;pressed=true;dragged=false;downX=e.clientX;downY=e.clientY;});
+worksEl.addEventListener('pointerdown',e=>{if(!fine.matches||e.button!==0||!e.target.closest('button.row'))return;pressed=true;dragged=false;downX=e.clientX;downY=e.clientY;});
 addEventListener('pointerup',()=>{pressed=false;document.body.classList.remove('grab');
   if(mode==='held'){mode='fling';spin=avx*.6;sfx.whoosh(Math.hypot(avx,avy));if(reduce)vanish();}});
 // after a throw the card simply fades where it stops
 function vanish(){mode='vanish';peek.classList.remove('on','lift');setTimeout(()=>{mode='follow';cur=null;},320);}
-list.addEventListener('click',e=>{if(dragged){e.stopImmediatePropagation();e.preventDefault();dragged=false;}},true);
+worksEl.addEventListener('click',e=>{if(dragged){e.stopImmediatePropagation();e.preventDefault();dragged=false;}},true);
 
 function movePeek(){
   // where the preview rests: beside the title, following the cursor
@@ -318,8 +338,8 @@ function tick(){
 
 /* ---- touch / narrow screens: drag a thumbnail and let go ---- */
 const flying=new Set();
-list.addEventListener('pointerdown',e=>{
-  if(fine.matches)return;const th=e.target.closest('.th');if(!th||th._f)return;
+worksEl.addEventListener('pointerdown',e=>{
+  if(fine.matches)return;const th=e.target.closest('button.row .th');if(!th||th._f)return;
   const f={th,x:0,y:0,vx:0,vy:0,r:0,held:true,moved:false,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,base:th.getBoundingClientRect(),
     step(){
       if(!this.held){this.x+=this.vx;this.y+=this.vy;this.vx*=.93;this.vy*=.93;
@@ -387,6 +407,7 @@ function open(id,from,push){
   document.getElementById('d-p').textContent=w.p;
   const go=document.getElementById('d-go');if(w.url){go.href=w.url;go.textContent=w.go||'サイトを開く';go.hidden=false;}else go.hidden=true;
   dArt.innerHTML=ART[id];
+  const dl=document.getElementById('d-list');dl.innerHTML=(w.items||[]).map(i=>`<li><a class="idea" href="${esc(i.pdf)}" target="_blank" rel="noopener"><span class="i-img"><img src="${esc(i.img)}" alt="" loading="lazy"></span><span class="i-tx"><span class="i-t">${esc(i.t)}</span><span class="i-p">${esc(i.p)}</span><span class="i-go">資料を見る（PDF）</span></span></a></li>`).join('');dl.hidden=!w.items;
   det.scrollTop=0;det.classList.add('open');document.body.classList.add('lock');
   if(from&&!reduce){const a=from.getBoundingClientRect(),b=dArt.getBoundingClientRect();
     dArt.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,borderRadius:'40px'},{transform:'none',borderRadius:'18px'}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'});}
@@ -402,7 +423,7 @@ function shut(pop){
   if(reduce)fin();else det.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out'}).onfinish=fin;
   if(!pop&&location.hash)history.pushState(null,'',location.pathname+location.search);
 }
-list.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;lastRow=r;
+worksEl.addEventListener('click',e=>{const r=e.target.closest('button.row');if(!r)return;lastRow=r;
   const from=fine.matches&&peek.classList.contains('on')?peek:r.querySelector('.th');open(r.dataset.id,from,true);});
 document.getElementById('close').addEventListener('click',()=>shut(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')shut(false);});
