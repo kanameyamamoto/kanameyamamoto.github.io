@@ -85,6 +85,14 @@ h2{margin:0 0 clamp(20px,3vw,36px);font-family:Anybody,sans-serif;font-weight:70
 .works:hover .row:hover{opacity:1}
 .row:hover .t{transform:translateX(12px)}
 
+/* more works */
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.fold>div{overflow:hidden}
+.fold.open{grid-template-rows:1fr}
+.row.soon{cursor:default}
+.row.soon:hover .t{transform:none}
+.more{display:block;margin:clamp(16px,2vw,24px) auto 0;padding:6px 0;border:0;background-color:transparent;font-size:17px;cursor:pointer}
+
 /* floating preview */
 .peek{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10;border-radius:14px;background:var(--tile);overflow:hidden;box-shadow:0 0 0 1px var(--line);pointer-events:none;z-index:20;opacity:0;scale:.85;transition:opacity .25s var(--ease),scale .35s var(--ease);will-change:transform}
 .peek.on{opacity:1;scale:1}
@@ -169,6 +177,14 @@ body.grab,body.grab *{cursor:grabbing!important}
       <li><button class="row" data-id="tectori"><span class="th"><img class="art" src="img/tectori.webp" alt="" decoding="async"></span><span class="tx"><span class="t">株式会社TectorI HP</span><span class="k">Webサイト</span></span></button></li>
       <li><button class="row" data-id="pear"><span class="th"><img class="art" src="img/pear-browser.webp" alt="" decoding="async"></span><span class="tx"><span class="t">Pear Browser</span><span class="k">スマホアプリ</span></span></button></li>
     </ul>
+    <div class="fold" id="fold"><div>
+      <ul class="works" id="more">
+        <li><div class="row soon"><span class="th"></span><span class="tx"><span class="t">アメノトリフネ</span><span class="k">Coming soon</span></span></div></li>
+        <li><div class="row soon"><span class="th"></span><span class="tx"><span class="t">小村井オムライス</span><span class="k">Coming soon</span></span></div></li>
+        <li><div class="row soon"><span class="th"></span><span class="tx"><span class="t">Business Ideas</span><span class="k">Coming soon</span></span></div></li>
+      </ul>
+    </div></div>
+    <button class="more link" id="moreBtn" aria-expanded="false" aria-controls="fold">More</button>
   </section>
 
   <section id="now">
@@ -356,6 +372,10 @@ addEventListener('pointerdown',e=>{if(e.target.closest('a,button')&&!e.target.cl
 const snsLinks=[...document.querySelectorAll('.sns a')];
 const lockLinks=()=>{for(const l of snsLinks)l.style.width='';for(const l of snsLinks)l.style.width=l.getBoundingClientRect().width+'px';};
 document.fonts.ready.then(lockLinks);addEventListener('resize',lockLinks);
+
+/* ---- more works ---- */
+{const btn=document.getElementById('moreBtn'),fold=document.getElementById('fold');
+btn.addEventListener('click',()=>{const o=fold.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'More';});}
 
 /* ---- detail: the preview grows into the page ---- */
 const det=document.getElementById('detail'),dArt=document.getElementById('d-art');
