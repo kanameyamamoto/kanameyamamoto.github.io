@@ -164,7 +164,7 @@ body.grab,body.grab *{cursor:grabbing!important}
   <section id="works">
     <h2>Works</h2>
     <ul class="works" id="list">
-      <li><button class="row" data-id="gsh"><span class="th"><img class="art" src="img/game-sector-hub.webp" alt="" decoding="async"></span><span class="tx"><span class="t">Game Sector DB</span><span class="k">Webサイト</span></span></button></li>
+      <li><button class="row" data-id="gsh"><span class="th"><img class="art" src="img/game-sector-db.webp" alt="" decoding="async"></span><span class="tx"><span class="t">Game Sector DB</span><span class="k">Webサイト</span></span></button></li>
       <li><button class="row" data-id="seiji"><span class="th"><img class="art" src="img/seiji-no-mado.webp" alt="" decoding="async"></span><span class="tx"><span class="t">せいじのまど</span><span class="k">Webサイト</span></span></button></li>
       <li><button class="row" data-id="tectori"><span class="th"><img class="art" src="img/tectori.webp" alt="" decoding="async"></span><span class="tx"><span class="t">株式会社TectorI HP</span><span class="k">Webサイト</span></span></button></li>
       <li><button class="row" data-id="pear"><span class="th"><img class="art" src="img/pear-browser.webp" alt="" decoding="async"></span><span class="tx"><span class="t">Pear Browser</span><span class="k">スマホアプリ</span></span></button></li>
@@ -218,7 +218,7 @@ body.grab,body.grab *{cursor:grabbing!important}
 const S='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const A='var(--accent)';
 const svg=b=>`<svg class="art" viewBox="0 0 400 250" ${S}>${b}</svg>`;
-const IMG={gsh:'img/game-sector-hub.webp',seiji:'img/seiji-no-mado.webp',tectori:'img/tectori.webp',pear:'img/pear-browser.webp'};
+const IMG={gsh:'img/game-sector-db.webp',seiji:'img/seiji-no-mado.webp',tectori:'img/tectori.webp',pear:'img/pear-browser.webp'};
 const ART=Object.fromEntries(Object.entries(IMG).map(([k,v])=>[k,`<img class="art" src="${v}" alt="" decoding="async">`]));
 for(const v of Object.values(IMG)){const i=new Image();i.src=v;}
 const WORKS=[
