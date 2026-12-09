@@ -157,6 +157,7 @@ body.grab,body.grab *{cursor:grabbing!important}
 
   <div class="hero">
     <h1 class="name" id="name" aria-label="Kaname Yamamoto"><span>Kaname</span><span>Yamamoto</span></h1>
+    <p class="intro">情報経営イノベーション専門職大学</p>
   </div>
   </div>
 
@@ -240,7 +241,7 @@ const measure=()=>{RW=document.documentElement.clientWidth<721?55:75;for(const l
   for(const l of letters){const r=l.el.getBoundingClientRect();l.x=r.left+r.width/2+scrollX;l.y=r.top+r.height/2+scrollY;}
   for(const l of letters){l.el.style.fontVariationSettings=`"wdth" ${l.w},"wght" ${l.g}`;}};
 let px=-9999,py=-9999,lastStretch=0;
-const aim=()=>{const R=Math.max(160,innerWidth*.22),MW=innerWidth<721?115:150;
+const aim=()=>{if(document.documentElement.clientWidth<721){for(const l of letters){l.tw=RW;l.tg=RG;}return;}const R=Math.max(160,innerWidth*.22),MW=150;
   for(const l of letters){const d=Math.hypot(px-(l.x-scrollX),py-(l.y-scrollY));const t=Math.max(0,1-d/R);const e=t*t*(3-2*t);l.tw=RW+e*(MW-RW);l.tg=RG+e*(900-RG);}};
 addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;aim();},{passive:true});
 document.documentElement.addEventListener('mouseleave',()=>{px=py=-9999;aim();});
